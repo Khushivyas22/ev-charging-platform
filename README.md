@@ -1,5 +1,5 @@
 ﻿# Ampway — EV Charging Slot Booking Platform
-**Live Demo (Preview Mode):** https://aapka-url.vercel.app
+**Live Demo (Preview Mode):** https://ev-charging-platform-bsemss2fg-vyaskhushi2222-9876.vercel.app
 
 A full-stack **EV Charging Slot Booking** platform built with **8 Spring Boot microservices** (Netflix Eureka, OpenFeign, database-per-service MySQL) and a **React + TypeScript** web frontend.
 
