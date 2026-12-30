@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #F6F7F4;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F0F2EE;
+  --color-hairline: #E4E6E1;
+  --color-hairline-strong: #CDD1C9;
+  --color-ink: #111413;
+  --color-ink-muted: #5C6460;
+  --color-ink-subtle: #808884;
+  --color-brand: #0A7A4B;
+  --color-brand-hover: #08633D;
+  --color-brand-soft: #E9F4EE;
+  --color-charcoal: #101513;
+  --color-charcoal-elevated: #18201D;
+
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-card: 16px;
+  --radius-control: 10px;
+}
+
+:root {
+  color-scheme: light;
+  --bg-canvas: #F6F7F4;
+  --bg-surface: #FFFFFF;
+  --border-hairline: #E4E6E1;
+  --text-primary: #111413;
+  --text-secondary: #5C6460;
+  --accent-emerald: #0A7A4B;
+  --accent-emerald-soft: #E9F4EE;
+  --surface-charcoal: #101513;
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-color: var(--bg-canvas);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom hairline scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CDD1C9;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9FA6A1;
+}
+
+/* Subtle live pulse used strictly for AVAILABLE / IN_PROGRESS indicators */
+@keyframes amp-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.25);
+  }
+}
+
+.amp-live-dot {
+  animation: amp-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amp-live-dot {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Clean print stylesheet for itemized receipts */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #ampway-printable-receipt,
+  #ampway-printable-receipt * {
+    visibility: visible !important;
+  }
+  #ampway-printable-receipt {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    background: #FFFFFF !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 32px !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
